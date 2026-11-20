@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { gsap } from "gsap";
-import { Ticker, UPDATE_PRIORITY } from "pixi.js";
+import { AnimatedSprite, Texture, Ticker, UPDATE_PRIORITY } from "pixi.js";
 import GamePauseController from "../src/GamePauseController.js";
 
 let now;
@@ -111,6 +111,39 @@ test("배속은 PixiJS delta와 GSAP tween에 한 번씩 적용된다", () => {
 	assert.equal(gameTime, 250);
 	assert.throws(() => GamePauseController.setSpeed(-1), RangeError);
 	assert.throws(() => GamePauseController.setSpeed(NaN), RangeError);
+});
+
+test("AnimatedSprite의 걷기 프레임과 GSAP 이동이 같은 게임 시간을 따른다", () => {
+	const slime = new AnimatedSprite({
+		textures: Array(6).fill(Texture.EMPTY),
+		autoPlay: true,
+		autoUpdate: false,
+		animationSpeed: 0.2,
+	});
+	ticker.add(slime.update, slime);
+	gsap.to(slime, { x: 100, duration: 1, ease: "none" });
+
+	GamePauseController.setSpeed(0.5).resume();
+	frame(100);
+	assert.deepEqual([slime.x, slime.currentFrame], [5, 0]);
+	frame(100);
+	assert.deepEqual([slime.x, slime.currentFrame], [10, 1]);
+
+	GamePauseController.setSpeed(2);
+	frame(100);
+	assert.deepEqual([slime.x, slime.currentFrame], [30, 3]);
+
+	GamePauseController.setSpeed(0);
+	frame(100);
+	assert.deepEqual([slime.x, slime.currentFrame], [30, 3]);
+
+	GamePauseController.setSpeed(1).pause();
+	frame(1000);
+	assert.deepEqual([slime.x, slime.currentFrame], [30, 3]);
+
+	GamePauseController.resume();
+	frame(100);
+	assert.deepEqual([slime.x, slime.currentFrame], [40, 4]);
 });
 
 test("개별 pause 상태를 유지하고 정지 중 생성된 tween과 delayedCall도 동기화한다", () => {

@@ -5,7 +5,8 @@ import { UPDATE_PRIORITY } from "pixi.js";
  * PixiJS v8 ticker의 시간으로 GSAP 3 전역 timeline을 구동합니다.
  * 실행 순서: GSAP(HIGH: 25) → 게임 update(NORMAL: 0) → render(LOW: -25).
  * init(app.ticker) → tween/update 등록 → resume() 순서로 사용합니다.
- * gsap.ticker.add()의 별도 리스너는 연동 대상이 아닙니다.
+ * 게임 배속은 setSpeed()로, 개별 연출 배속은 해당 tween/timeline에서 설정합니다.
+ * GSAP 자체 ticker는 다시 깨어날 수 있으며, 별도 리스너는 자체 시각으로 실행됩니다.
  */
 export default class GamePauseController {
 	/** @type {import("pixi.js").Ticker | null} */

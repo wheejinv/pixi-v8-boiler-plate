@@ -26,7 +26,21 @@ slime.x = 250;
 slime.y = 250;
 app.stage.addChild(slime);
 
+// 지금 눌려 있는 키를 기억한다. 예: keys.ArrowLeft 가 true 이면 왼쪽 키가 눌려 있다.
+const keys = {};
+window.addEventListener("keydown", (event) => {
+	keys[event.key] = true;
+});
+window.addEventListener("keyup", (event) => {
+	keys[event.key] = false;
+});
+
 // 게임 루프: 화면을 다시 그릴 때마다 실행된다. (보통 1초에 60번)
 app.ticker.add((ticker) => {
-	slime.x += 2 * ticker.deltaTime;
+	if (keys.ArrowLeft) {
+		slime.x -= 5 * ticker.deltaTime;
+	}
+	if (keys.ArrowRight) {
+		slime.x += 5 * ticker.deltaTime;
+	}
 });

@@ -18,3 +18,7 @@ export const PLAYER_ANIMATION_SPEED = 0.2;
 export const ITEM_RADIUS = 18;
 export const COIN_COLOR = "#ffd700";
 export const COIN_SPEED = 3;
+// 물체가 생기는 간격. 1000이 1초다.
+export const SPAWN_INTERVAL = 800;
+// 물체가 화면 양쪽 끝에서 떨어져 있는 거리
+export const ITEM_MARGIN = 30;

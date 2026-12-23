@@ -1,5 +1,5 @@
-import { Application } from "pixi.js";
-import { BACKGROUND_COLOR, GAME_HEIGHT, GAME_WIDTH } from "./config.js";
+import { Application, Container } from "pixi.js";
+import { BACKGROUND_COLOR, GAME_HEIGHT, GAME_WIDTH, ITEM_MARGIN, ITEM_RADIUS, SPAWN_INTERVAL } from "./config.js";
 import { createGround } from "./ground.js";
 import { Coin } from "./items/Coin.js";
 import { createPlayer, updatePlayer } from "./player.js";
@@ -13,14 +13,50 @@ await app.init({
 });
 document.body.appendChild(app.canvas);
 
-// 화면에 나올 물체를 만든다.
+// 화면에 나올 물체를 만든다. 나중에 넣은 것이 앞에 보인다.
 const ground = createGround();
 const player = await createPlayer();
-const coin = new Coin(250);
-app.stage.addChild(ground, player, coin.view);
+const itemLayer = new Container(); // 떨어지는 물체를 담는 상자
+app.stage.addChild(ground, player, itemLayer);
+
+// 지금 떨어지고 있는 물체의 목록
+const items = [];
+// 마지막 물체가 생긴 뒤 지난 시간
+let spawnTimer = 0;
+
+// 물체 하나를 무작위 위치에 만든다.
+function spawnItem() {
+	const x = ITEM_MARGIN + Math.random() * (GAME_WIDTH - ITEM_MARGIN * 2);
+	const item = new Coin(x);
+	items.push(item);
+	itemLayer.addChild(item.view);
+}
+
+// 물체를 화면과 목록에서 모두 지운다.
+function removeItem(item) {
+	itemLayer.removeChild(item.view);
+	items.splice(items.indexOf(item), 1);
+}
+
+// 모든 물체를 움직인다.
+function updateItems(deltaTime) {
+	// 반복하는 동안 목록이 바뀔 수 있어서 복사본([...items])으로 반복한다.
+	for (const item of [...items]) {
+		item.update(deltaTime);
+		if (item.view.y > GAME_HEIGHT + ITEM_RADIUS) {
+			removeItem(item);
+		}
+	}
+}
 
 // 게임 루프: 화면을 다시 그릴 때마다 실행된다. (보통 1초에 60번)
 app.ticker.add((ticker) => {
 	updatePlayer(player, ticker.deltaTime);
-	coin.update(ticker.deltaTime);
+
+	spawnTimer += ticker.deltaMS;
+	if (spawnTimer > SPAWN_INTERVAL) {
+		spawnTimer = 0;
+		spawnItem();
+	}
+	updateItems(ticker.deltaTime);
 });

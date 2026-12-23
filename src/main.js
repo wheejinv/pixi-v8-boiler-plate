@@ -25,3 +25,8 @@ slime.anchor.set(0.5);
 slime.x = 250;
 slime.y = 250;
 app.stage.addChild(slime);
+
+// 게임 루프: 화면을 다시 그릴 때마다 실행된다. (보통 1초에 60번)
+app.ticker.add((ticker) => {
+	slime.x += 2 * ticker.deltaTime;
+});

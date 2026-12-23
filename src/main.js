@@ -14,6 +14,7 @@ import { createGround } from "./ground.js";
 import { Bomb } from "./items/Bomb.js";
 import { Coin } from "./items/Coin.js";
 import { createPlayer, resetPlayer, updatePlayer } from "./player.js";
+import { loadBestScore, saveBestScore } from "./storage.js";
 import { createMessageText, createScoreText } from "./ui.js";
 
 // 게임 화면을 만든다.
@@ -108,7 +109,10 @@ function startGame() {
 function gameOver() {
 	state = "over";
 	player.stop(); // 걷기 애니메이션을 멈춘다.
-	messageText.text = `게임 오버\n점수 ${score}\n스페이스 키로 다시 시작`;
+	if (score > loadBestScore()) {
+		saveBestScore(score);
+	}
+	messageText.text = `게임 오버\n점수 ${score} / 최고 ${loadBestScore()}\n스페이스 키로 다시 시작`;
 	messageText.visible = true;
 }
 

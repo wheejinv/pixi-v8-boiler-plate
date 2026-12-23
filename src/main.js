@@ -1,6 +1,15 @@
 import { Application, Container } from "pixi.js";
-import { BACKGROUND_COLOR, GAME_HEIGHT, GAME_WIDTH, ITEM_MARGIN, ITEM_RADIUS, SPAWN_INTERVAL } from "./config.js";
+import {
+	BACKGROUND_COLOR,
+	BOMB_CHANCE,
+	GAME_HEIGHT,
+	GAME_WIDTH,
+	ITEM_MARGIN,
+	ITEM_RADIUS,
+	SPAWN_INTERVAL,
+} from "./config.js";
 import { createGround } from "./ground.js";
+import { Bomb } from "./items/Bomb.js";
 import { Coin } from "./items/Coin.js";
 import { createPlayer, updatePlayer } from "./player.js";
 
@@ -27,7 +36,12 @@ let spawnTimer = 0;
 // 물체 하나를 무작위 위치에 만든다.
 function spawnItem() {
 	const x = ITEM_MARGIN + Math.random() * (GAME_WIDTH - ITEM_MARGIN * 2);
-	const item = new Coin(x);
+	let item;
+	if (Math.random() < BOMB_CHANCE) {
+		item = new Bomb(x);
+	} else {
+		item = new Coin(x);
+	}
 	items.push(item);
 	itemLayer.addChild(item.view);
 }

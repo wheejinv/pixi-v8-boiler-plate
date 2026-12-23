@@ -18,6 +18,10 @@ export const PLAYER_ANIMATION_SPEED = 0.2;
 export const ITEM_RADIUS = 18;
 export const COIN_COLOR = "#ffd700";
 export const COIN_SPEED = 3;
+export const BOMB_COLOR = "#2b2b2b";
+export const BOMB_SPEED = 4;
+// 폭탄이 나올 확률. 0.3이면 10개 중 3개쯤이다.
+export const BOMB_CHANCE = 0.3;
 // 물체가 생기는 간격. 1000이 1초다.
 export const SPAWN_INTERVAL = 800;
 // 물체가 화면 양쪽 끝에서 떨어져 있는 거리

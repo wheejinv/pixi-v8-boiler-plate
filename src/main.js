@@ -3,6 +3,7 @@ import { isTouching } from "./collision.js";
 import {
 	BACKGROUND_COLOR,
 	BOMB_CHANCE,
+	DIFFICULTY_PER_SECOND,
 	GAME_HEIGHT,
 	GAME_WIDTH,
 	ITEM_MARGIN,
@@ -39,6 +40,8 @@ const items = [];
 // 마지막 물체가 생긴 뒤 지난 시간
 let spawnTimer = 0;
 let score = 0;
+// 게임을 시작한 뒤 지난 시간. 1000이 1초다.
+let playTime = 0;
 
 // 점수를 바꾸고 화면의 글자도 바꾼다.
 function setScore(newScore) {
@@ -87,6 +90,7 @@ function updateItems(deltaTime) {
 function resetGame() {
 	setScore(0);
 	spawnTimer = 0;
+	playTime = 0;
 	for (const item of [...items]) {
 		removeItem(item);
 	}
@@ -123,10 +127,14 @@ app.ticker.add((ticker) => {
 
 	updatePlayer(player, ticker.deltaTime);
 
-	spawnTimer += ticker.deltaMS;
+	// 난이도는 1에서 시작해 조금씩 커진다. 물체가 빨라지고 자주 나온다.
+	playTime += ticker.deltaMS;
+	const difficulty = 1 + (playTime / 1000) * DIFFICULTY_PER_SECOND;
+
+	spawnTimer += ticker.deltaMS * difficulty;
 	if (spawnTimer > SPAWN_INTERVAL) {
 		spawnTimer = 0;
 		spawnItem();
 	}
-	updateItems(ticker.deltaTime);
+	updateItems(ticker.deltaTime * difficulty);
 });

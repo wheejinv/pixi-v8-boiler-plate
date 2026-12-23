@@ -32,3 +32,6 @@ export const PLAYER_HEIGHT = 60;
 // 슬라임과 물체의 거리가 이보다 가까우면 닿은 것이다.
 export const HIT_DISTANCE_X = 48;
 export const HIT_DISTANCE_Y = 42;
+
+// 1초마다 게임이 빨라지는 정도. 0.02면 50초 뒤에 2배가 된다.
+export const DIFFICULTY_PER_SECOND = 0.02;

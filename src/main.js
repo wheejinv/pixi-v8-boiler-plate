@@ -13,7 +13,7 @@ import { createGround } from "./ground.js";
 import { Bomb } from "./items/Bomb.js";
 import { Coin } from "./items/Coin.js";
 import { createPlayer, updatePlayer } from "./player.js";
-import { createScoreText } from "./ui.js";
+import { createMessageText, createScoreText } from "./ui.js";
 
 // 게임 화면을 만든다.
 const app = new Application();
@@ -29,8 +29,11 @@ const ground = createGround();
 const player = await createPlayer();
 const itemLayer = new Container(); // 떨어지는 물체를 담는 상자
 const scoreText = createScoreText();
-app.stage.addChild(ground, player, itemLayer, scoreText);
+const messageText = createMessageText();
+app.stage.addChild(ground, player, itemLayer, scoreText, messageText);
 
+// 게임 상태: "ready"(시작 전), "playing"(게임 중)
+let state = "ready";
 // 지금 떨어지고 있는 물체의 목록
 const items = [];
 // 마지막 물체가 생긴 뒤 지난 시간
@@ -76,8 +79,25 @@ function updateItems(deltaTime) {
 	}
 }
 
+// 게임을 시작한다.
+function startGame() {
+	state = "playing";
+	messageText.visible = false;
+}
+
+window.addEventListener("keydown", (event) => {
+	if (event.code === "Space" && state === "ready") {
+		startGame();
+	}
+});
+
 // 게임 루프: 화면을 다시 그릴 때마다 실행된다. (보통 1초에 60번)
 app.ticker.add((ticker) => {
+	// 게임 중이 아니면 아무것도 움직이지 않는다.
+	if (state !== "playing") {
+		return;
+	}
+
 	updatePlayer(player, ticker.deltaTime);
 
 	spawnTimer += ticker.deltaMS;

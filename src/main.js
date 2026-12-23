@@ -1,4 +1,5 @@
 import { Application, Container } from "pixi.js";
+import { isTouching } from "./collision.js";
 import {
 	BACKGROUND_COLOR,
 	BOMB_CHANCE,
@@ -12,6 +13,7 @@ import { createGround } from "./ground.js";
 import { Bomb } from "./items/Bomb.js";
 import { Coin } from "./items/Coin.js";
 import { createPlayer, updatePlayer } from "./player.js";
+import { createScoreText } from "./ui.js";
 
 // 게임 화면을 만든다.
 const app = new Application();
@@ -26,12 +28,20 @@ document.body.appendChild(app.canvas);
 const ground = createGround();
 const player = await createPlayer();
 const itemLayer = new Container(); // 떨어지는 물체를 담는 상자
-app.stage.addChild(ground, player, itemLayer);
+const scoreText = createScoreText();
+app.stage.addChild(ground, player, itemLayer, scoreText);
 
 // 지금 떨어지고 있는 물체의 목록
 const items = [];
 // 마지막 물체가 생긴 뒤 지난 시간
 let spawnTimer = 0;
+let score = 0;
+
+// 점수를 바꾸고 화면의 글자도 바꾼다.
+function setScore(newScore) {
+	score = newScore;
+	scoreText.text = `점수 ${score}`;
+}
 
 // 물체 하나를 무작위 위치에 만든다.
 function spawnItem() {
@@ -52,12 +62,15 @@ function removeItem(item) {
 	items.splice(items.indexOf(item), 1);
 }
 
-// 모든 물체를 움직인다.
+// 모든 물체를 움직이고, 슬라임과 닿았는지 확인한다.
 function updateItems(deltaTime) {
 	// 반복하는 동안 목록이 바뀔 수 있어서 복사본([...items])으로 반복한다.
 	for (const item of [...items]) {
 		item.update(deltaTime);
-		if (item.view.y > GAME_HEIGHT + ITEM_RADIUS) {
+		if (isTouching(player, item)) {
+			setScore(score + item.score);
+			removeItem(item);
+		} else if (item.view.y > GAME_HEIGHT + ITEM_RADIUS) {
 			removeItem(item);
 		}
 	}

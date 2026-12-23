@@ -5,5 +5,6 @@ import { Item } from "./Item.js";
 export class Coin extends Item {
 	constructor(x) {
 		super(x, COIN_COLOR, COIN_SPEED); // 부모(Item)의 constructor 를 실행한다.
+		this.score = 1; // 받으면 1점을 얻는다.
 	}
 }

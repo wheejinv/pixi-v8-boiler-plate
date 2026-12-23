@@ -26,3 +26,9 @@ export const BOMB_CHANCE = 0.3;
 export const SPAWN_INTERVAL = 800;
 // 물체가 화면 양쪽 끝에서 떨어져 있는 거리
 export const ITEM_MARGIN = 30;
+
+// 슬라임의 키. 몸의 가운데 높이를 계산할 때 쓴다.
+export const PLAYER_HEIGHT = 60;
+// 슬라임과 물체의 거리가 이보다 가까우면 닿은 것이다.
+export const HIT_DISTANCE_X = 48;
+export const HIT_DISTANCE_Y = 42;

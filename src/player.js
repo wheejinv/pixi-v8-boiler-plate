@@ -24,9 +24,16 @@ export async function createPlayer() {
 	player.animationSpeed = PLAYER_ANIMATION_SPEED;
 	// 기준점을 발의 가운데로 정한다. 그래서 y를 바닥 높이로 두면 바닥에 선다.
 	player.anchor.set(0.5, FOOT_Y / FRAME_SIZE);
-	player.x = PLAYER_START_X;
 	player.y = GROUND_Y;
+	resetPlayer(player);
 	return player;
+}
+
+// 슬라임을 시작할 때의 모습으로 되돌린다.
+export function resetPlayer(player) {
+	player.x = PLAYER_START_X;
+	player.scale.x = 1;
+	player.gotoAndStop(0);
 }
 
 // 눌린 방향키에 따라 슬라임을 움직인다. 게임 루프에서 매번 실행한다.

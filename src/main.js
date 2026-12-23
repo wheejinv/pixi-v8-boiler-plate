@@ -12,7 +12,7 @@ import {
 import { createGround } from "./ground.js";
 import { Bomb } from "./items/Bomb.js";
 import { Coin } from "./items/Coin.js";
-import { createPlayer, updatePlayer } from "./player.js";
+import { createPlayer, resetPlayer, updatePlayer } from "./player.js";
 import { createMessageText, createScoreText } from "./ui.js";
 
 // 게임 화면을 만든다.
@@ -83,8 +83,19 @@ function updateItems(deltaTime) {
 	}
 }
 
-// 게임을 시작한다.
+// 지난 게임의 흔적을 지우고 처음 상태로 되돌린다.
+function resetGame() {
+	setScore(0);
+	spawnTimer = 0;
+	for (const item of [...items]) {
+		removeItem(item);
+	}
+	resetPlayer(player);
+}
+
+// 게임을 시작한다. 다시 시작할 때도 실행한다.
 function startGame() {
+	resetGame();
 	state = "playing";
 	messageText.visible = false;
 }
@@ -93,12 +104,12 @@ function startGame() {
 function gameOver() {
 	state = "over";
 	player.stop(); // 걷기 애니메이션을 멈춘다.
-	messageText.text = `게임 오버\n점수 ${score}`;
+	messageText.text = `게임 오버\n점수 ${score}\n스페이스 키로 다시 시작`;
 	messageText.visible = true;
 }
 
 window.addEventListener("keydown", (event) => {
-	if (event.code === "Space" && state === "ready") {
+	if (event.code === "Space" && state !== "playing") {
 		startGame();
 	}
 });

@@ -13,3 +13,8 @@ export const PLAYER_SPEED = 5;
 export const PLAYER_MARGIN = 45;
 // 걷기 그림을 넘기는 속도. 클수록 빠르다.
 export const PLAYER_ANIMATION_SPEED = 0.2;
+
+// 떨어지는 물체
+export const ITEM_RADIUS = 18;
+export const COIN_COLOR = "#ffd700";
+export const COIN_SPEED = 3;

@@ -32,7 +32,7 @@ const scoreText = createScoreText();
 const messageText = createMessageText();
 app.stage.addChild(ground, player, itemLayer, scoreText, messageText);
 
-// 게임 상태: "ready"(시작 전), "playing"(게임 중)
+// 게임 상태: "ready"(시작 전), "playing"(게임 중), "over"(게임 오버)
 let state = "ready";
 // 지금 떨어지고 있는 물체의 목록
 const items = [];
@@ -71,6 +71,10 @@ function updateItems(deltaTime) {
 	for (const item of [...items]) {
 		item.update(deltaTime);
 		if (isTouching(player, item)) {
+			if (item.isDeadly) {
+				gameOver();
+				return;
+			}
 			setScore(score + item.score);
 			removeItem(item);
 		} else if (item.view.y > GAME_HEIGHT + ITEM_RADIUS) {
@@ -83,6 +87,14 @@ function updateItems(deltaTime) {
 function startGame() {
 	state = "playing";
 	messageText.visible = false;
+}
+
+// 게임을 끝낸다.
+function gameOver() {
+	state = "over";
+	player.stop(); // 걷기 애니메이션을 멈춘다.
+	messageText.text = `게임 오버\n점수 ${score}`;
+	messageText.visible = true;
 }
 
 window.addEventListener("keydown", (event) => {

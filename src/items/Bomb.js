@@ -5,6 +5,6 @@ import { Item } from "./Item.js";
 export class Bomb extends Item {
 	constructor(x) {
 		super(x, BOMB_COLOR, BOMB_SPEED); // 부모(Item)의 constructor 를 실행한다.
-		this.score = -1; // 닿으면 1점을 잃는다.
+		this.isDeadly = true; // 닿으면 게임이 끝난다.
 	}
 }

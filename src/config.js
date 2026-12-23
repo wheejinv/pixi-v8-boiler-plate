@@ -3,6 +3,13 @@ export const GAME_WIDTH = 500;
 export const GAME_HEIGHT = 500;
 export const BACKGROUND_COLOR = "#1099bb";
 
+// 바닥의 높이. y는 아래로 갈수록 커진다.
+export const GROUND_Y = 430;
+export const GROUND_COLOR = "#074659";
+
 export const PLAYER_START_X = 250;
-export const PLAYER_START_Y = 250;
 export const PLAYER_SPEED = 5;
+// 슬라임이 화면 끝에서 멈추는 여백. 슬라임 너비의 절반쯤이다.
+export const PLAYER_MARGIN = 45;
+// 걷기 그림을 넘기는 속도. 클수록 빠르다.
+export const PLAYER_ANIMATION_SPEED = 0.2;
